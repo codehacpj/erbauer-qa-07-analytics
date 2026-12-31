@@ -1,0 +1,31 @@
+{
+  "models": [
+    {
+      "name": "fct_orders",
+      "description": "Fact table of completed customer orders",
+      "columns": [
+        {
+          "name": "order_id",
+          "description": "Primary key",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "customer_id",
+          "description": "Customer foreign key",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "amount_usd",
+          "description": "Order total in USD",
+          "tests": [
+            "not_null"
+          ]
+        }
+      ]
+    }
+  ]
+}
