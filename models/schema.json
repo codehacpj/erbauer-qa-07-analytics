@@ -24,6 +24,21 @@
           "tests": [
             "not_null"
           ]
+        },
+        {
+          "name": "region",
+          "description": "Sales region derived from billing country via seeds/country_region.csv; OTHER if unmapped",
+          "tests": [
+            "not_null",
+            {
+              "accepted_values": [
+                "NA",
+                "EMEA",
+                "APAC",
+                "OTHER"
+              ]
+            }
+          ]
         }
       ]
     }

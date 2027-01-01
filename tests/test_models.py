@@ -1,7 +1,7 @@
 import json
 import pathlib
 import unittest
-from models.fct_orders import build_fct_orders
+from models.fct_orders import build_fct_orders, region_for
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -27,6 +27,18 @@ class AnalyticsModelTests(unittest.TestCase):
                     allowed = set(t["accepted_values"])
                     for r in rows:
                         self.assertIn(r[name], allowed, f"Unexpected {name}={r[name]}")
+
+    def test_region_mapping(self):
+        rows = {r["customer_id"]: r["region"] for r in build_fct_orders()}
+        self.assertEqual(
+            rows,
+            {"c_1": "NA", "c_2": "EMEA", "c_3": "APAC", "c_4": "NA", "c_5": "APAC"},
+        )
+        mapping = {"US": "NA"}
+        self.assertEqual(region_for("XX", mapping), "OTHER")
+        self.assertEqual(region_for("", mapping), "OTHER")
+        self.assertEqual(region_for(None, mapping), "OTHER")
+        self.assertEqual(region_for(" us ", mapping), "NA")
 
 
 if __name__ == "__main__":
